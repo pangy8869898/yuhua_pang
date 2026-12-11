@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>II · Research Framework – AI Privacy Research Agenda</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="src/theme.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-i-·-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">I · Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-i-·-research">    
+        <li>
+    <a class="dropdown-item" href="./p1-framework.html">
+ <span class="dropdown-text">Research Framework</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./p1-plan.html">
+ <span class="dropdown-text">Plan v1</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ii-·-discourse" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">II · Discourse</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ii-·-discourse">    
+        <li>
+    <a class="dropdown-item" href="./p2-framework.html">
+ <span class="dropdown-text">Research Framework</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./p2-plan.html">
+ <span class="dropdown-text">Plan v1</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-iii-·-policy" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">III · Policy</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-iii-·-policy">    
+        <li>
+    <a class="dropdown-item" href="./p3-framework.html">
+ <span class="dropdown-text">Research Framework</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./p3-plan.html">
+ <span class="dropdown-text">Plan v1</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#about-me"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/pangy8869898"> 
+<span class="menu-text">GitHub</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://pangy8869898.github.io/yuhua_pang/"> 
+<span class="menu-text">All projects</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#research-framework-networked-publics-of-ai-privacy-structure-brokerage-and-framing-of-the-ai-privacy-conversation-on-x-and-bluesky" id="toc-research-framework-networked-publics-of-ai-privacy-structure-brokerage-and-framing-of-the-ai-privacy-conversation-on-x-and-bluesky" class="nav-link active" data-scroll-target="#research-framework-networked-publics-of-ai-privacy-structure-brokerage-and-framing-of-the-ai-privacy-conversation-on-x-and-bluesky">Research Framework — Networked Publics of AI Privacy: Structure, Brokerage and Framing of the AI Privacy Conversation on X and Bluesky</a>
+  <ul class="collapse">
+  <li><a href="#motivation-and-gap" id="toc-motivation-and-gap" class="nav-link" data-scroll-target="#motivation-and-gap">1. Motivation and gap</a></li>
+  <li><a href="#theoretical-framing" id="toc-theoretical-framing" class="nav-link" data-scroll-target="#theoretical-framing">2. Theoretical framing</a></li>
+  <li><a href="#research-questions-and-hypotheses" id="toc-research-questions-and-hypotheses" class="nav-link" data-scroll-target="#research-questions-and-hypotheses">3. Research questions and hypotheses</a></li>
+  <li><a href="#conceptual-model" id="toc-conceptual-model" class="nav-link" data-scroll-target="#conceptual-model">4. Conceptual model</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">5. Data</a></li>
+  <li><a href="#operationalization" id="toc-operationalization" class="nav-link" data-scroll-target="#operationalization">6. Operationalization</a></li>
+  <li><a href="#analytic-strategy" id="toc-analytic-strategy" class="nav-link" data-scroll-target="#analytic-strategy">7. Analytic strategy</a></li>
+  <li><a href="#robustness-alternative-explanations-threats" id="toc-robustness-alternative-explanations-threats" class="nav-link" data-scroll-target="#robustness-alternative-explanations-threats">8. Robustness, alternative explanations, threats</a></li>
+  <li><a href="#expected-findings-contributions-limitations" id="toc-expected-findings-contributions-limitations" class="nav-link" data-scroll-target="#expected-findings-contributions-limitations">9. Expected findings, contributions, limitations</a></li>
+  <li><a href="#deliverables-and-milestones-done-by-nov-5-2026" id="toc-deliverables-and-milestones-done-by-nov-5-2026" class="nav-link" data-scroll-target="#deliverables-and-milestones-done-by-nov-5-2026">10. Deliverables and milestones (done by Nov 5, 2026)</a></li>
+  <li><a href="#references-verified-opened-link-registry-record-this-session" id="toc-references-verified-opened-link-registry-record-this-session" class="nav-link" data-scroll-target="#references-verified-opened-link-registry-record-this-session">References (verified = opened link / registry record this session)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<!-- Page wrapper: the text lives in project2-x-network-analysis/FRAMEWORK.md; edit that file, then re-render. -->
+<p><span class="kicker">Project II · Research Framework</span></p>
+<section id="research-framework-networked-publics-of-ai-privacy-structure-brokerage-and-framing-of-the-ai-privacy-conversation-on-x-and-bluesky" class="level1">
+<h1>Research Framework — Networked Publics of AI Privacy: Structure, Brokerage and Framing of the AI Privacy Conversation on X and Bluesky</h1>
+<p><em>Prospectus draft · Yuhua Pang · Oct 2026</em> <em>Scope note: the topic is technical policy (AI privacy, data protection, AI governance). No partisan or identity-based framing; accounts are analyzed by <strong>professional role</strong> (researcher, industry, media, civil society, government), not political affiliation.</em></p>
+<section id="motivation-and-gap" class="level2">
+<h2 class="anchored" data-anchor-id="motivation-and-gap">1. Motivation and gap</h2>
+<p>AI privacy questions (training on user data, LLM memorization, opt-outs, the EU AI Act) are now discussed publicly, and social platforms are where experts, firms, journalists and regulators meet. Existing network research on Twitter mostly studies electoral politics, where retweet networks are highly segregated (Conover et al.&nbsp;2011), or misinformation diffusion (Vosoughi et al.&nbsp;2018). Echo-chamber evidence varies by platform (Cinelli et al.&nbsp;2021). Diffusion work shows that weak ties carry much novel information (Bakshy et al.&nbsp;2012). <strong>Little is known about technical-policy discourse:</strong> is it structured by expertise and role rather than ideology? Who brokers between technical experts and the general public? Are frames such as “innovation” vs “protection” community-specific? Methodologically, observational network data cannot separate homophily from influence (Shalizi &amp; Thomas 2011), so a careful design must be explicit about causal limits.</p>
+<p><strong>Gap:</strong> a role-based, multi-platform network map of AI-privacy discourse, with validated stance and frame measurement, and a predictive (not causal) account of what drives reach.</p>
+</section>
+<section id="theoretical-framing" class="level2">
+<h2 class="anchored" data-anchor-id="theoretical-framing">2. Theoretical framing</h2>
+<ul>
+<li><strong>Networked publics (boyd).</strong> Platforms create publics with persistence, searchability, scalability and invisible audiences, so issue publics form around topics rather than geography.</li>
+<li><strong>Two-step flow (Katz &amp; Lazarsfeld).</strong> Information passes from sources to <em>opinion leaders</em> and then to wider audiences. In the network, a small set of high-betweenness accounts should bridge expert and general communities.</li>
+<li><strong>Agenda setting (McCombs &amp; Shaw 1972).</strong> Media and elite attention shapes what the public considers important. Spikes in public discussion should follow news and regulatory events (e.g.&nbsp;a new rule or a model release).</li>
+<li><strong>Echo chambers / homophily.</strong> Users cluster with similar others. For a technical topic, we expect clustering by <em>role and frame</em> rather than by ideology, and the test is whether cross-community exposure is lower than chance.</li>
+<li><strong>Framing.</strong> The same issue can be framed as innovation/competitiveness, rights/protection, security, or technical feasibility.</li>
+</ul>
+</section>
+<section id="research-questions-and-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions-and-hypotheses">3. Research questions and hypotheses</h2>
+<p><strong>RQ1 (Structure):</strong> What community structure characterizes the AI-privacy repost/quote network, and is it organized by professional role?</p>
+<ul>
+<li>H1a: The repost network is significantly more modular than degree-preserving null graphs (Q_obs &gt; 95th percentile of Q_null).</li>
+<li>H1b: Role assortativity r_role &gt; 0, with communities dominated by one role (e.g.&nbsp;ML researchers vs.&nbsp;media vs.&nbsp;policy/civil society).</li>
+<li>H1c: Indegree is heavy-tailed. A power-law or log-normal fit beats the exponential distribution, and the top 1% of accounts receive ≥30% of reposts.</li>
+</ul>
+<p><strong>RQ2 (Brokerage and two-step flow):</strong> Who connects expert communities to the broader public?</p>
+<ul>
+<li>H2a: Accounts in the top decile of betweenness are disproportionately journalists/media and policy professionals rather than researchers (odds ratio &gt; 1).</li>
+<li>H2b: Content from researchers reaches general communities mainly through 2-hop paths via brokers, so the share of indirect exposure is above 50%.</li>
+</ul>
+<p><strong>RQ3 (Framing, stance and reach):</strong> How do frames and stance toward regulation vary across communities, and what predicts reach?</p>
+<ul>
+<li>H3a: The distribution of frames differs across communities (χ² test of independence, p&lt;.05; Cramér’s V reported).</li>
+<li>H3b: Cross-community echo is limited: the average stance similarity of connected pairs is higher than for random pairs.</li>
+<li>H3c: Network position (author indegree, being a broker) predicts reposts more strongly than content features (ΔAUC or ΔR² is larger for the network block).</li>
+<li>H3d (agenda setting): post volume rises significantly in the 3 days after identifiable regulatory or industry events, compared with matched baseline windows.</li>
+</ul>
+</section>
+<section id="conceptual-model" class="level2">
+<h2 class="anchored" data-anchor-id="conceptual-model">4. Conceptual model</h2>
+<pre class="mermaid"><code>flowchart LR
+  E[External events: regulation, model releases, news] --&gt;|agenda setting| V[Post volume and topics]
+  R[Author role] --&gt; C[Community membership]
+  H[Homophily] --&gt; C
+  C --&gt; F[Frames and stance]
+  B[Brokers / opinion leaders] --&gt;|two-step flow| G[General-audience exposure]
+  N[Network position] --&gt; Y[Reach: reposts, quotes]
+  T[Content features: frame, sentiment, media] --&gt; Y
+  F --&gt; Y</code></pre>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">5. Data</h2>
+<ul>
+<li><strong>Unit of analysis:</strong> the post (for content and reach) and the account (for network position). Edges are repost, quote, reply and mention ties within the corpus.</li>
+<li><strong>Sampling frame:</strong> public posts in English matching a validated keyword set (AI privacy, data privacy + AI/LLM, machine unlearning, differential privacy, federated learning, AI Act privacy, training data opt-out, etc.) over a 10–12-day collection window (Oct 22 to Nov 2, 2026), plus ego-expansion of the top 200 accounts’ recent posts.</li>
+<li><strong>Platforms:</strong> X via the bot’s read tools (25 results/call, about 1,000/day, so roughly 10k posts in total) and the Bluesky public API (app.bsky.feed.searchPosts, so 10–30k posts). The two-platform design increases N and allows a replication check (Do H1–H3 hold on both?).</li>
+<li><strong>Inclusion:</strong> English-language posts with ≥1 query term in a relevant sense. <strong>Exclusion:</strong> spam/bots (heuristics: posting rate, duplicated text) and off-topic senses, judged with a relevance classifier validated on 200 posts.</li>
+<li><strong>Feasibility/power:</strong> for community detection, a giant component of about 2–5k nodes is enough for stable Leiden partitions, and stability is checked across seeds (NMI). For H3a, with 6 frames × 5 communities, n ≈ 3,000 labeled posts detects a small effect (w=0.1) with power &gt;0.9. For H3c, 5-fold CV on ≥5k posts.</li>
+<li><strong>Known limitation:</strong> keyword search returns a convenience sample, not a random one (search ranking and recency bias). It is reported as a purposive sample of the visible conversation.</li>
+<li><strong>Ethics:</strong> public data only. Raw handles are not published; aggregate results are reported. Only verified organizations and public figures with ≥10k followers are named. Platform terms are followed, no personal attributes (e.g.&nbsp;demographics, political ideology) are inferred, and post IDs are stored for deletion compliance.</li>
+</ul>
+</section>
+<section id="operationalization" class="level2">
+<h2 class="anchored" data-anchor-id="operationalization">6. Operationalization</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Construct</th>
+<th>Variable</th>
+<th>Measure</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Community</td>
+<td>comm_id</td>
+<td>Leiden partition of repost+quote graph</td>
+<td>derived</td>
+</tr>
+<tr class="even">
+<td>Modularity</td>
+<td>Q</td>
+<td>Newman modularity vs.&nbsp;configuration-model nulls</td>
+<td>derived</td>
+</tr>
+<tr class="odd">
+<td>Opinion leadership</td>
+<td>in-degree, PageRank</td>
+<td>weighted repost/quote in-degree</td>
+<td>derived</td>
+</tr>
+<tr class="even">
+<td>Brokerage</td>
+<td>betweenness, Burt’s constraint</td>
+<td>on undirected projection</td>
+<td>derived</td>
+</tr>
+<tr class="odd">
+<td>Author role</td>
+<td>role</td>
+<td>researcher / industry / media / civil society / government / other; LLM on bio + hand-validated</td>
+<td>profile bio</td>
+</tr>
+<tr class="even">
+<td>Frame</td>
+<td>frame</td>
+<td>innovation, rights/protection, security, technical, compliance/legal, other</td>
+<td>LLM, gold set κ</td>
+</tr>
+<tr class="odd">
+<td>Stance toward regulation</td>
+<td>stance</td>
+<td>favor / against / neutral (SemEval-2016 scheme)</td>
+<td>LLM / fine-tuned model</td>
+</tr>
+<tr class="even">
+<td>Sentiment</td>
+<td>sent</td>
+<td>VADER compound; TweetEval RoBERTa</td>
+<td>text</td>
+</tr>
+<tr class="odd">
+<td>Reach</td>
+<td>log(1+reposts), log(1+quotes)</td>
+<td>engagement counts</td>
+<td>API</td>
+</tr>
+<tr class="even">
+<td>Agenda event</td>
+<td>event_d</td>
+<td>dated list of AI-privacy news/regulatory events</td>
+<td>news search</td>
+</tr>
+<tr class="odd">
+<td>Echo</td>
+<td>stance homophily</td>
+<td>stance similarity of tied vs random pairs</td>
+<td>derived</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="analytic-strategy" class="level2">
+<h2 class="anchored" data-anchor-id="analytic-strategy">7. Analytic strategy</h2>
+<p><strong>Structure (H1):</strong> Modularity <span class="math inline">\(Q=\frac{1}{2m}\sum_{ij}\left[A_{ij}-\frac{k_ik_j}{2m}\right]\delta(c_i,c_j)\)</span>, compared with 500 degree-preserving rewired graphs. Role assortativity uses Newman’s categorical r. Degree-distribution fits use <code>powerlaw</code> (Clauset–Shalizi–Newman likelihood ratio).</p>
+<p><strong>Brokerage (H2a):</strong> <span class="math inline">\(\text{logit}\Pr(\text{TopBetw}_i)=\beta_0+\sum_r\beta_r\,\text{Role}_{ri}+\gamma\log(\text{followers}_i)\)</span>. For H2b, path decomposition: the share of researcher-origin content reaching general communities via ≥2 hops.</p>
+<p><strong>Framing (H3a–b):</strong> χ² test and Cramér’s V on community × frame. Multinomial logit <span class="math inline">\(\Pr(frame=k)\)</span> by community, controlling for platform and day. Stance homophily is the mean similarity of tied pairs minus random pairs, with a permutation test.</p>
+<p><strong>Reach (H3c):</strong> Negative binomial <span class="math inline">\(E[Y_p]=\exp(X^{net}_p\beta+X^{content}_p\gamma+\text{day}_t+\text{platform})\)</span>, plus gradient boosting with SHAP. Block comparison by nested CV (ΔAUC for top-decile reach, or Δpseudo-R²).</p>
+<p><strong>Agenda setting (H3d):</strong> Interrupted time series on hourly counts: <span class="math inline">\(y_t=\alpha+\beta\,t+\sum_k\delta_k\,\text{Post}_{k,t}+\varepsilon_t\)</span> with Newey-West SEs. Events are pre-registered before looking at the data.</p>
+<p><strong>Causal limits (explicit):</strong> network ties and reach are observational. Homophily and contagion are generically confounded (Shalizi &amp; Thomas 2011), so all RQ2–RQ3 results are framed as <em>descriptive/predictive associations</em>. The design makes no causal claims about influence; the event study is the only quasi-temporal design and is treated as suggestive.</p>
+<p><strong>Measurement validation:</strong> a codebook for frame, stance and role. Two coders label 300 posts (inter-rater κ); LLM vs adjudicated labels give κ and F1, with a target κ ≥ 0.65 for stance. Frame and stance shares are corrected using the confusion matrix.</p>
+</section>
+<section id="robustness-alternative-explanations-threats" class="level2">
+<h2 class="anchored" data-anchor-id="robustness-alternative-explanations-threats">8. Robustness, alternative explanations, threats</h2>
+<ul>
+<li><strong>Robustness:</strong> Louvain vs Leiden vs Infomap (NMI between partitions); repost-only vs repost+quote networks; dropping suspected bots; the X-only vs Bluesky-only replication.</li>
+<li><strong>Alternative explanations:</strong> apparent clusters may reflect a platform’s recommendation algorithm, not user choice; this cannot be ruled out and is acknowledged. Event spikes may reflect coordinated campaigns, so check duplicate text.</li>
+<li><strong>Internal:</strong> confounding of homophily and influence (see above); time-window effects.</li>
+<li><strong>External:</strong> keyword-search sampling, English only, and a 2-week window during a news cycle. Results generalize to the visible English conversation, not to all users.</li>
+<li><strong>Construct:</strong> “stance toward regulation” is vague for technical posts, so include a neutral class. Role inference from bios is error-prone, so validate it.</li>
+<li><strong>Measurement:</strong> API search ranking, deleted posts, engagement counts captured at different ages (control for post age).</li>
+</ul>
+</section>
+<section id="expected-findings-contributions-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="expected-findings-contributions-limitations">9. Expected findings, contributions, limitations</h2>
+<ul>
+<li><strong>Expected:</strong> clear but less polarized structure than electoral politics, with communities organized by role (ML research, industry/developer, media, policy/legal); a heavy-tailed attention distribution; media and policy accounts acting as brokers; frames differing by community (technical vs rights/compliance); author network position dominating content in predicting reach.</li>
+<li><strong>Academic:</strong> extends networked-publics and two-step-flow theory to technical-policy issues, gives a role-based rather than ideology-based echo-chamber test, and offers a cross-platform replication (X vs Bluesky).</li>
+<li><strong>Policy:</strong> identifies who translates technical privacy research to the public, and which frames reach which audiences. Useful for science communication and regulator outreach.</li>
+<li><strong>Limitations:</strong> non-random sample, short window, no causal identification, platform-API constraints.</li>
+</ul>
+</section>
+<section id="deliverables-and-milestones-done-by-nov-5-2026" class="level2">
+<h2 class="anchored" data-anchor-id="deliverables-and-milestones-done-by-nov-5-2026">10. Deliverables and milestones (done by Nov 5, 2026)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oct 22</td>
+<td>Query list validated; daily X + Bluesky collection begins (runs to Nov 2)</td>
+</tr>
+<tr class="even">
+<td>Oct 25</td>
+<td>Codebook (frame, stance, role); 300-post double-coding begins</td>
+</tr>
+<tr class="odd">
+<td>Oct 28</td>
+<td>Interim network on first 6 days; pipeline tested</td>
+</tr>
+<tr class="even">
+<td>Oct 31</td>
+<td>LLM labels validated (κ report); event list fixed</td>
+</tr>
+<tr class="odd">
+<td>Nov 3</td>
+<td>Final networks, H1–H3 tests, reach models, robustness</td>
+</tr>
+<tr class="even">
+<td>Nov 5</td>
+<td>8–10 page working paper, network visualizations, data-ethics statement, GitHub repo (code + aggregated data only)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references-verified-opened-link-registry-record-this-session" class="level2">
+<h2 class="anchored" data-anchor-id="references-verified-opened-link-registry-record-this-session">References (verified = opened link / registry record this session)</h2>
+<ol type="1">
+<li>Conover, M. et al.&nbsp;(2011). Political polarization on Twitter. <em>ICWSM</em>. https://ojs.aaai.org/index.php/ICWSM/article/view/14126 — <strong>link did not load from box; not verified this session</strong> (well-known paper)</li>
+<li>Vosoughi, S., Roy, D., Aral, S. (2018). The spread of true and false news online. <em>Science</em>. https://doi.org/10.1126/science.aap9559 — verified</li>
+<li>Cinelli, M. et al.&nbsp;(2021). The echo chamber effect on social media. <em>PNAS</em>. https://doi.org/10.1073/pnas.2023301118 — verified</li>
+<li>Bakshy, E. et al.&nbsp;(2012). The role of social networks in information diffusion. https://arxiv.org/abs/1201.4145 — verified</li>
+<li>Shalizi, C., Thomas, A. (2011). Homophily and contagion are generically confounded in observational social network studies. <em>Sociological Methods &amp; Research</em>. https://doi.org/10.1177/0049124111404820 — verified</li>
+<li>McCombs, M., Shaw, D. (1972). The agenda-setting function of mass media. <em>Public Opinion Quarterly</em>. https://doi.org/10.1086/267990 — verified</li>
+<li>Blondel, V. et al.&nbsp;(2008). Fast unfolding of communities in large networks. https://arxiv.org/abs/0803.0476 — verified</li>
+<li>Traag, V., Waltman, L., van Eck, N. (2019). From Louvain to Leiden. https://arxiv.org/abs/1810.08473 — verified</li>
+<li>Mohammad, S. et al.&nbsp;(2016). SemEval-2016 Task 6: Detecting stance in tweets. https://aclanthology.org/S16-1003/ — verified</li>
+<li>Barbieri, F. et al.&nbsp;(2020). TweetEval. https://arxiv.org/abs/2010.12421 — verified</li>
+<li>Hutto, C., Gilbert, E. (2014). VADER. <em>ICWSM</em>. https://ojs.aaai.org/index.php/ICWSM/article/view/14550 — <strong>link did not load; not verified this session</strong></li>
+<li>Gilardi, F. et al.&nbsp;(2023). ChatGPT outperforms crowd workers for text-annotation tasks. <em>PNAS</em>. https://doi.org/10.1073/pnas.2305016120 — verified</li>
+</ol>
+<ul>
+<li>Katz, E., Lazarsfeld, P. (1955). <em>Personal Influence</em>. Free Press — book, <strong>not link-verified</strong></li>
+<li>boyd, d.&nbsp;(2010). Social network sites as networked publics. In <em>A Networked Self</em> (Routledge) — chapter, <strong>not link-verified</strong></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!--
+  src/mermaid.html: turns ```mermaid code blocks into diagrams that use the
+  shared colours (same hex values as src/theme.css). Plain ```mermaid fences
+  keep working on GitHub too.
+  Add to _quarto.yml:   include-after-body: src/mermaid.html
+-->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+
+  const sources = document.querySelectorAll("pre.mermaid, pre.sourceCode.mermaid");
+  sources.forEach((pre) => {
+    const fig = document.createElement("div");
+    fig.className = "mermaid-figure";
+    const diagram = document.createElement("div");
+    diagram.className = "mermaid-diagram";
+    // Turn plain labels A[text] and |text| into Mermaid "markdown strings",
+    // which wrap onto several lines instead of making one very wide diagram.
+    diagram.textContent = pre.textContent
+      .replace(/(\b[A-Za-z]\w*)\[([^\[\]"`]+)\]/g, '$1["`$2`"]')
+      .replace(/\|([^|"`]+)\|/g, '|"`$1`"|');
+    fig.appendChild(diagram);
+    // Quarto wraps highlighted code in div.sourceCode; replace the wrapper when present.
+    const wrapper = pre.closest("div.sourceCode") || pre;
+    wrapper.replaceWith(fig);
+  });
+
+  if (sources.length) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      flowchart: { curve: "basis", htmlLabels: true, padding: 14, wrappingWidth: 190 },
+      themeVariables: {
+        background: "#0a0a0f",
+        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontSize: "14px",
+        primaryColor: "#14141c",
+        primaryTextColor: "#f1f5f9",
+        primaryBorderColor: "#818cf8",
+        secondaryColor: "#14141c",
+        tertiaryColor: "#14141c",
+        lineColor: "#94a3b8",
+        textColor: "#cbd5e1",
+        edgeLabelBackground: "#14141c",
+        clusterBkg: "#14141c",
+        clusterBorder: "#262633"
+      }
+    });
+    await mermaid.run({ querySelector: ".mermaid-diagram" });
+  }
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

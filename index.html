@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuhua Pang · Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--card:#14141c;--ink:#f1f5f9;--muted:#94a3b8;--accent:#818cf8;--accent2:#22d3ee;--line:#262633}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,10,15,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1040px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}
+.topnav nav a{margin-left:1.4rem;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.topnav nav a:hover{color:var(--accent)}
+header.hero{background:radial-gradient(ellipse at 20% 0%,rgba(129,140,248,.25),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(34,211,238,.15),transparent 55%),#0a0a0f;border-bottom:1px solid var(--line)}
+header.hero .in{max-width:1040px;margin:auto;padding:5.5rem 1.5rem 4.5rem}
+.hello{color:var(--accent);font-weight:600;margin:0}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:.3rem 0;letter-spacing:-.03em;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:1.1rem;max-width:680px}
+.btns{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{padding:.7rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--accent);color:#0a0a0f;border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(79,70,229,.18)}
+main{max-width:1040px;margin:auto;padding:1rem 1.5rem 4rem}
+section{padding:3rem 0 1rem}
+h2{font-size:1.7rem;margin:0 0 1.5rem;letter-spacing:-.02em}
+h2:after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:.5rem;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.card,.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card{display:block;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(129,140,248,.18);border-color:var(--accent)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;background:rgba(129,140,248,.15);color:var(--accent);padding:.2rem .65rem;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.item{margin-bottom:1rem;border-left:4px solid var(--accent)}.item h3{margin:0;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.2rem 0 .5rem}.item ul{margin:.3rem 0 0 1.1rem;color:#cbd5e1}
+.chips span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;margin:.3rem;font-size:.9rem;font-weight:500}
+.chips span:hover{border-color:var(--accent);color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem;border-top:1px solid var(--line)}
+@media(max-width:640px){.topnav nav{display:none}header.hero .in{padding:3.5rem 1.5rem}}
+</style>
+</head>
+<body>
+<div class="topnav"><div class="in"><a class="brand" href="#">Yuhua Pang</a><nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></div>
+<header class="hero"><div class="in">
+  <p class="hello">Hi, I'm</p>
+  <h1><span>Yuhua Pang</span></h1>
+  <p class="sub">Data Science &amp; Analytics M.S. student at Georgetown University, building machine learning and statistical models for education, public health, and social outcomes.</p>
+  <div class="btns"><a class="btn primary" href="#projects">View Projects</a><a class="btn" href="https://github.com/pangy8869898">GitHub</a><a class="btn" href="mailto:yp310@georgetown.edu">Email Me</a></div>
+</div></header>
+<main>
+  <section id="about"><h2>About Me</h2>
+    <p class="sub" style="max-width:none">I'm a graduate student in Data Science and Analytics at Georgetown University (Merit Scholarship, GPA 4.0), focused on applied machine learning, statistical modeling, predictive analytics, and data visualization. I'm especially interested in applying data science to education policy, public health, and social outcomes. Before Georgetown, I earned a B.B.A. in Finance with a Math minor from the University of West Alabama (Magna Cum Laude).</p></section>
+  <section id="experience"><h2>Experience</h2>
+    <div class="item"><h3>Teaching Assistant, DSAN 6400 Network Analytics</h3><p class="meta">Georgetown University · May 2026 – present</p><ul><li>Support graduate instruction in network science: influence spread, contagion modeling, community detection, and graph neural networks.</li><li>Evaluate Python deliverables (NetworkX, PyTorch, Gephi) and hold weekly office hours.</li></ul></div>
+    <div class="item"><h3>Internal AI Intern</h3><p class="meta">Tianlun Co., Ltd · Guangdong, China · May – Aug 2025</p><ul><li>Built a multimodal AI search platform unifying text, image, and video retrieval.</li><li>Developed semantic retrieval pipelines (embeddings, similarity search) and video understanding workflows.</li></ul></div>
+    <div class="item"><h3>Research Assistant</h3><p class="meta">University of West Alabama · Jan – Jun 2024</p><ul><li>Second author of a published paper on horse thrush in rodeo horses (<a href="https://doi.org/10.51193/IJAER.2024.10301">DOI: 10.51193/IJAER.2024.10301</a>).</li><li>Applied logistic regression to relate hoof health to environmental factors.</li></ul></div>
+  </section>
+  <section id="projects"><h2>Projects</h2>
+  <div class="grid">
+    <a class="card" href="ai-privacy/"><span class="tag">Research Agenda</span><h3>AI Privacy Research Agenda</h3><p>Three linked projects on AI privacy: LLM-assisted science mapping, network analysis of public discourse on X, and a staggered DiD study of state privacy laws.</p></a>
+    <div class="card"><span class="tag">Deep Learning</span><h3>Urban Change Detection (Satellite Imagery)</h3><p>Compared U-Net, DeepLabV3+, and SegFormer on ~20K Hong Kong image pairs; DeepLabV3+ reached IoU ~0.60, F1 ~0.75.</p></div>
+    <a class="card" href="mini_project/"><span class="tag">Data Analysis</span><h3>The Cost of Settling Down</h3><p>A 40-year spatiotemporal analysis of changing family formation across U.S. counties.</p></a>
+    <a class="card" href="5000/final%20project.html"><span class="tag">DSAN 5000</span><h3>DSAN-5000 Final Project</h3><p>Final project for DSAN 5000.</p></a>
+    <a class="card" href="dsan5000-hw1/"><span class="tag">DSAN 5000</span><h3>HW-1: Pixify</h3><p>Image transformation homework report.</p></a>
+    <a class="card" href="5000-lab-1.2/"><span class="tag">DSAN 5000</span><h3>Lab 1.2: Quarto Website</h3><p>A simple Quarto website built for lab 1.2.</p></a>
+  </div></section>
+  <section id="skills"><h2>Skills</h2>
+    <div class="chips"><span>Python</span><span>R</span><span>SQL</span><span>Pandas</span><span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Tableau</span><span>Power BI</span><span>scikit-learn</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span><span>Jupyter</span><span>Quarto</span><span>Git</span><span>Bash</span></div></section>
+  <section id="contact"><h2>Contact</h2>
+    <p class="sub"><a href="mailto:yp310@georgetown.edu">yp310@georgetown.edu</a> · <a href="https://github.com/pangy8869898">GitHub</a></p></section>
+</main>
+<footer>© 2026 Yuhua Pang</footer>
+</body>
+</html>
