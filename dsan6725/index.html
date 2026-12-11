@@ -14,6 +14,12 @@ a{color:var(--accent)}
 .topnav .in{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.25rem}
 .brand{font-weight:800;color:var(--ink);text-decoration:none}
 .topnav nav a{margin-left:1.2rem;color:var(--muted);text-decoration:none;font-weight:500}
+.intro{max-width:1100px;margin:auto;padding:1.6rem 1.25rem 0}
+.intro h1{font-size:1.35rem;margin:0 0 .35rem;letter-spacing:-.02em}
+.intro p{margin:0 0 1rem;color:var(--muted)}
+.diagram{background:#fff;border-radius:16px;padding:.6rem;border:1px solid var(--line)}
+.diagram img{width:100%;height:auto;display:block}
+.report-label{max-width:1100px;margin:1.6rem auto .6rem;padding:0 1.25rem;color:var(--muted);font-size:.95rem}
 .frame{width:100%;height:calc(100vh - 58px);border:0;background:#fff;display:block}
 .repo{max-width:1100px;margin:auto;padding:1.6rem 1.25rem 2.5rem}
 .repo p{margin:.2rem 0;color:var(--muted)}
@@ -22,6 +28,12 @@ a{color:var(--accent)}
 </head>
 <body>
 <div class="topnav"><div class="in"><a class="brand" href="../">Yuhua Pang</a><nav><a href="../#projects">All projects</a></nav></div></div>
+<section class="intro">
+  <h1>Four agents</h1>
+  <p>From the presentation. Agent 1 ranks stocks, Agent 2 checks the evidence, Agent 3 calls the direction before 9:15 ET, and Agent 4 scores the call after the close.</p>
+  <div class="diagram"><img src="architecture.png" alt="PreMarket Pulse system architecture: news collection, Agent 1 Rank, Agent 2 Research, Agent 3 Predict, then Agent 4 Score after the close."></div>
+</section>
+<p class="report-label">Final report</p>
 <iframe class="frame" src="report.pdf" title="PreMarket Pulse final report"></iframe>
 <section class="repo">
   <p>Repository</p>
