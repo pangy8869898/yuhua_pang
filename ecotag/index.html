@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoTag · Yuhua Pang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--card:#14141c;--ink:#f1f5f9;--muted:#94a3b8;--accent:#818cf8;--accent2:#22d3ee;--line:#262633}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,10,15,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1040px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}
+.topnav nav a{margin-left:1.4rem;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.topnav nav a:hover{color:var(--accent)}
+header.hero{background:radial-gradient(ellipse at 20% 0%,rgba(129,140,248,.25),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(34,211,238,.15),transparent 55%),#0a0a0f;border-bottom:1px solid var(--line)}
+header.hero .in{max-width:1040px;margin:auto;padding:4.5rem 1.5rem 3.5rem;display:flex;gap:1.5rem;align-items:center}
+.mark{width:72px;height:72px;border-radius:18px;background:#14141c;border:1px solid var(--line);padding:8px}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);margin:.2rem 0;letter-spacing:-.03em;font-weight:800}
+.hello{color:var(--accent);font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:1.1rem;max-width:680px}
+.btns{margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{padding:.7rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--accent);color:#0a0a0f;border-color:var(--accent)}
+main{max-width:1040px;margin:auto;padding:1rem 1.5rem 4rem}
+section{padding:2.2rem 0 .4rem}
+h2{font-size:1.4rem;margin:0 0 1rem;letter-spacing:-.02em}
+h2:after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:.45rem;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.5rem;margin-bottom:1rem;border-left:4px solid var(--accent)}
+.item h3{margin:0;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.15rem 0 .4rem}
+.item p{margin:0;color:#cbd5e1}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem;border-top:1px solid var(--line)}
+@media(max-width:640px){.topnav nav{display:none}header.hero .in{padding:3rem 1.5rem;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="topnav"><div class="in"><a class="brand" href="../">Yuhua Pang</a><nav><a href="../#projects">Projects</a><a href="https://github.com/benevolentbandwidth/ecotag">GitHub</a></nav></div></div>
+<header class="hero"><div class="in">
+  <img class="mark" src="icon.png" alt="EcoTag">
+  <div>
+    <p class="hello">Technical Lead</p>
+    <h1>EcoTag</h1>
+    <p class="sub">A mobile app that scans a clothing care tag and estimates that garment’s carbon footprint across its lifecycle.</p>
+    <div class="btns"><a class="btn primary" href="https://github.com/benevolentbandwidth/ecotag">View on GitHub</a><a class="btn" href="../#projects">All projects</a></div>
+  </div>
+</div></header>
+<main>
+  <section>
+    <h2>What it does</h2>
+    <div class="item"><h3>Scan</h3><p class="meta">Camera or photo library</p><p>Point a phone at a garment care tag. A vision-language model reads the materials, country of origin, and care instructions.</p></div>
+    <div class="item"><h3>Estimate</h3><p class="meta">Lifecycle CO2</p><p>The backend turns that reading into emissions for material production, manufacturing, transport, care, and end of life, then gives the garment an EcoRating.</p></div>
+    <div class="item"><h3>Compare</h3><p class="meta">Closet</p><p>Saved scans stay in a closet, so you can look up a piece or compare several side by side.</p></div>
+  </section>
+  <section>
+    <h2>What I lead</h2>
+    <div class="item"><h3>Technical lead</h3><p class="meta">Benevolent Bandwidth Foundation</p><p>I lead the technical build: a Node.js backend that calls the vision model and calculates CO2, and a React Native (Expo) app for scanning and viewing results.</p></div>
+  </section>
+</main>
+<footer>© 2026 Yuhua Pang</footer>
+</body>
+</html>
